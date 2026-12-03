@@ -3,18 +3,19 @@
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --color-forest: #174D35;
-  --color-sage: #A8BBA3;
-  --color-ivory: #F7F5EE;
-  --color-beige: #E8E1D5;
-  --color-ink: #26352C;
+  --color-forest: #153F2E;
+  --color-emerald-brand: #286B4A;
+  --color-sage: #A8BDA7;
+  --color-ivory: #F8F7F1;
+  --color-beige: #E9E3D7;
+  --color-charcoal: #25332B;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #26352C;
-    background-color: #F7F5EE;
+    color: #25332B;
+    background-color: #F8F7F1;
     scroll-behavior: smooth;
   }
 
@@ -27,9 +28,54 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #174D35;
+    outline: 2px solid #153F2E;
     outline-offset: 2px;
   }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes particleStream {
+  0% {
+    transform: translateX(-8px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(42px);
+    opacity: 0;
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-particle-stream {
+  animation: particleStream 2.4s linear infinite;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 2.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

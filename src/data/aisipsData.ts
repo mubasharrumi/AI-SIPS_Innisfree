@@ -1,332 +1,272 @@
-export interface EcosystemStage {
+export interface MindMapModule {
+  id: 'skin' | 'routine' | 'ingredient' | 'progress' | 'personalization';
+  title: string;
+  shortLabel: string;
+  accent: string;
+  summary: string;
+  capabilities: string[];
+  connectionNote: string;
+}
+
+export const MIND_MAP_MODULES: MindMapModule[] = [
+  {
+    id: 'skin',
+    title: 'Skin Intelligence',
+    shortLabel: 'Skin Profile',
+    accent: '#153F2E',
+    summary:
+      'Organizes self-reported skin type, concerns, and optional assessment inputs into a clear personal skin profile.',
+    capabilities: [
+      'Skin concerns',
+      'Skin type information',
+      'Customer-provided skin information',
+      'Optional skin assessment input',
+      'Personalized skin profile',
+    ],
+    connectionNote:
+      'Skin concerns and preferences inform Routine Intelligence and Personalization Intelligence.',
+  },
+  {
+    id: 'routine',
+    title: 'Routine Intelligence',
+    shortLabel: 'Routine Planner',
+    accent: '#286B4A',
+    summary:
+      'Maintains structured morning and evening sequences, tracks product changes, and supports daily consistency.',
+    capabilities: [
+      'Morning routine',
+      'Evening routine',
+      'Product sequence',
+      'Routine memory',
+      'Routine consistency',
+    ],
+    connectionNote:
+      'Routine steps feed directly into Ingredient Intelligence for usage-order checks.',
+  },
+  {
+    id: 'ingredient',
+    title: 'Ingredient Intelligence',
+    shortLabel: 'Ingredient Lab',
+    accent: '#1F583E',
+    summary:
+      'Looks up ingredient details, highlights formulation considerations, and guides safe product layering.',
+    capabilities: [
+      'Ingredient identification',
+      'Ingredient information',
+      'Product compatibility',
+      'Usage-order guidance',
+      'Potential ingredient concerns',
+    ],
+    connectionNote:
+      'Ingredient checks safeguard recommendations before products enter the daily routine.',
+  },
+  {
+    id: 'progress',
+    title: 'Progress Intelligence',
+    shortLabel: 'Progress Journal',
+    accent: '#2E6F50',
+    summary:
+      'Helps customers keep a visual and written skincare timeline using optional check-ins and consented photos.',
+    capabilities: [
+      'Skincare journal',
+      'Customer check-ins',
+      'Optional progress photos',
+      'Progress timeline',
+      'Routine tracking',
+    ],
+    connectionNote:
+      'Progress check-ins provide customer-approved context for routine refinements over time.',
+  },
+  {
+    id: 'personalization',
+    title: 'Personalization Intelligence',
+    shortLabel: 'Smart Guidance',
+    accent: '#153F2E',
+    summary:
+      'Translates skin, routine, and feedback context into relevant product suggestions, swaps, and reminders.',
+    capabilities: [
+      'Personalized product suggestions',
+      'Skincare recommendations',
+      'Routine adjustments',
+      'Product replacement suggestions',
+      'Replenishment reminders',
+    ],
+    connectionNote:
+      'Synthesizes insights across all four modules into clear, actionable guidance for the user.',
+  },
+];
+
+export interface ThinkingStage {
   id: string;
   number: string;
   title: string;
-  items: string[];
-  sampleFlow: string;
+  description: string;
+  sampleSignal: string;
 }
 
-export const ECOSYSTEM_STAGES: EcosystemStage[] = [
+export const AI_THINKING_STAGES: ThinkingStage[] = [
   {
     id: 'input',
     number: '01',
     title: 'Customer Input',
-    items: [
-      'Skin concerns',
-      'Skin type (self-reported or assessed through an available tool)',
-      'Current skincare routine',
-      'Product preferences',
-      'Optional progress photos',
-    ],
-    sampleFlow:
-      'Sample input (Mina): Combination skin, focus on hydration & redness, lightweight texture preference, current 4-step evening routine.',
+    description:
+      'Skin concerns, product preferences, current routine, optional photos, and skincare questions.',
+    sampleSignal: '“My skin feels dry mostly after cleansing.”',
   },
   {
-    id: 'intelligence',
+    id: 'understanding',
     number: '02',
-    title: 'AI Intelligence',
-    items: [
-      'Customer data analysis',
-      'Routine understanding',
-      'Ingredient compatibility checking',
-      'Personalized recommendations',
-      'Progress pattern analysis',
-    ],
-    sampleFlow:
-      'Simulated reasoning: Maps existing cleanser and moisturizer against hydrating serums and flags formulation order considerations.',
+    title: 'AI Understanding',
+    description: 'Analyzes customer-provided information and identifies relevant skincare needs.',
+    sampleSignal: 'Identifies post-cleanse tightness & cleanser/moisturizer review need.',
   },
   {
-    id: 'action',
+    id: 'knowledge',
     number: '03',
-    title: 'Personalized Action',
-    items: [
-      'Recommended products',
-      'AM/PM skincare routine',
-      'Ingredient usage guidance',
-      'Routine reminders',
-      'Replenishment suggestions',
-    ],
-    sampleFlow:
-      'Action output: Generates balanced AM (5-step) and PM (4-step) sequence with morning sunscreen reminder and serum usage timing.',
+    title: 'Knowledge & Analysis',
+    description:
+      'Uses product information, ingredient knowledge, skincare guidance, and routine information.',
+    sampleSignal: 'Cross-checks gentle amino cleansers & humectant layering.',
+  },
+  {
+    id: 'personalization',
+    number: '04',
+    title: 'Personalized Intelligence',
+    description:
+      'Generates relevant routine suggestions, compatibility information, and product recommendations.',
+    sampleSignal: 'Prepares gentle cleanser check + hydration routine sequence.',
+  },
+  {
+    id: 'response',
+    number: '05',
+    title: 'AI Response',
+    description: 'Presents understandable guidance through the AI-SIPS assistant.',
+    sampleSignal: 'Surfaces conversational advice + actionable quick cards.',
   },
   {
     id: 'feedback',
-    number: '04',
-    title: 'Continuous Feedback',
-    items: [
-      'Customer check-ins',
-      'Routine updates',
-      'Product feedback',
-      'Optional progress photos',
-    ],
-    sampleFlow:
-      'Feedback loop: Mina logs a Week 3 comfort check-in and swaps her toner; this feeds directly back into AI Intelligence.',
-  },
-  {
-    id: 'crm',
-    number: '05',
-    title: 'Connected CRM',
-    items: [
-      'Customer preference profile',
-      'Purchase history',
-      'Consented interaction history',
-      'Personalized communication',
-      'Relevant offers and reminders',
-    ],
-    sampleFlow:
-      'Consented CRM sync: Updates Mina’s unified profile across app, web, and in-store advisors for relevant, timely support.',
+    number: '06',
+    title: 'Feedback & Learning',
+    description:
+      'Uses customer feedback and updated information to improve future personalization.',
+    sampleSignal: 'Updates preferences with explicit user consent & validation.',
   },
 ];
 
 export interface JourneyStep {
   step: number;
-  label: string;
   title: string;
   description: string;
-  screenTitle: string;
-  screenSubtitle: string;
-  screenHighlights: string[];
-  screenAction: string;
+  screenHeading: string;
+  screenDetail: string;
+  badgeText: string;
 }
 
-export const MINA_JOURNEY: JourneyStep[] = [
+export const CUSTOMER_JOURNEY: JourneyStep[] = [
   {
     step: 1,
-    label: 'Discover',
-    title: 'Mina shares her skin profile',
-    description:
-      'Mina opens the Innisfree AI-SIPS platform and enters her skincare concerns, hydration goals, and texture preferences.',
-    screenTitle: 'Welcome, Mina',
-    screenSubtitle: 'Skin Profile Setup · Simulated',
-    screenHighlights: [
-      'Skin type: Combination (self-reported)',
-      'Primary focus: Hydration & soothing',
-      'Texture preference: Lightweight gel-serum',
-    ],
-    screenAction: 'Profile saved to Routine Memory',
+    title: 'Discover',
+    description: 'Customer opens AI-SIPS and provides skincare information.',
+    screenHeading: 'Share Your Skin Context',
+    screenDetail: 'Selects self-reported skin type, dryness concern, and texture preference.',
+    badgeText: 'Skin Input · Opt-in',
   },
   {
     step: 2,
-    label: 'Personalize',
-    title: 'A structured AM/PM routine takes shape',
-    description:
-      'AI-SIPS helps organize her daily routine and suggests relevant Innisfree botanical products tailored to her stated goals.',
-    screenTitle: 'Your Routine Plan',
-    screenSubtitle: 'Personalized AM / PM Flow',
-    screenHighlights: [
-      'AM: Cleanser · Toner · Green Tea Serum · Cream · SPF',
-      'PM: Cleanser · Toner · Serum · Barrier Cream',
-      'Suggested match: Green Tea Seed Hyaluronic Serum',
-    ],
-    screenAction: 'AM/PM sequence synced',
+    title: 'Understand',
+    description: 'AI-SIPS organizes the information into a personal skincare profile.',
+    screenHeading: 'My Skin Profile Ready',
+    screenDetail: 'Summarizes focus areas: post-cleanse hydration & mild barrier care.',
+    badgeText: 'Skin Intelligence',
   },
   {
     step: 3,
-    label: 'Check',
-    title: 'Checking compatibility before adding a serum',
-    description:
-      'Mina uses the Ingredient Compatibility Checker before adding a new Vitamin C or Niacinamide serum to her lineup.',
-    screenTitle: 'Compatibility Check',
-    screenSubtitle: 'Cosmetic Guidance Only',
-    screenHighlights: [
-      'Selected: Vitamin C Serum + Niacinamide + Moisturizer',
-      'Guidance: Review product instructions & layer light-to-rich',
-      'Tip: Apply SPF daily in morning routine',
-    ],
-    screenAction: 'Usage order reviewed',
+    title: 'Plan',
+    description: 'The assistant helps create a personalized AM/PM skincare routine.',
+    screenHeading: 'AM / PM Routine Planner',
+    screenDetail: '5-step morning protection & 4-step evening recovery sequence organized.',
+    badgeText: 'Routine Intelligence',
   },
   {
     step: 4,
-    label: 'Track',
-    title: 'Recording routine consistency and check-ins',
-    description:
-      'She records her daily routine check-ins and optional Week 1–4 progress notes to observe how her skin feels over time.',
-    screenTitle: 'Progress Journal',
-    screenSubtitle: 'Week 3 Check-in · Photos Optional',
-    screenHighlights: [
-      'Concern tracked: Cheek dryness & comfort',
-      'Consistency: 6 of 7 days logged',
-      'Note: Morning serum absorbs smoothly under SPF',
-    ],
-    screenAction: 'Check-in logged with consent',
+    title: 'Check',
+    description: 'Customer checks product ingredients and usage information.',
+    screenHeading: 'Ingredient Compatibility',
+    screenDetail: 'Reviews Vitamin C + Niacinamide usage order & formulation instructions.',
+    badgeText: 'Ingredient Lab',
   },
   {
     step: 5,
-    label: 'Reconnect',
-    title: 'Timely, opt-in replenishment reminder',
-    description:
-      'Based on her logged routine frequency, AI-SIPS sends an optional replenishment reminder when a product may be running low.',
-    screenTitle: 'Replenishment Alert',
-    screenSubtitle: 'Opt-in Notification',
-    screenHighlights: [
-      'Item: Green Tea Serum (estimated ~10 days left)',
-      'Option A: Explore standard or refill bottle',
-      'Option B: Snooze or adjust usage cadence',
-    ],
-    screenAction: 'Reminder acknowledged',
+    title: 'Track',
+    description: 'Customer records routine activity and optional progress updates.',
+    screenHeading: '4-Week Progress Journal',
+    screenDetail: 'Logs daily consistency and optional check-in notes with consent.',
+    badgeText: 'Progress Tracking',
   },
   {
     step: 6,
-    label: 'Retain',
-    title: 'Consistent support across every touchpoint',
+    title: 'Improve',
     description:
-      'Innisfree uses consented customer insights to provide relevant communication and a more consistent customer experience.',
-    screenTitle: 'Connected Experience',
-    screenSubtitle: 'App · Web · Store Advisor',
-    screenHighlights: [
-      'Advisor sees saved routine (with consent)',
-      'No repetitive skin-type questionnaires',
-      'Relevant seasonal hydration tips via email',
-    ],
-    screenAction: 'Continuous relationship active',
+      'AI-SIPS provides updated suggestions based on new information and customer feedback.',
+    screenHeading: 'Adaptive Routine Guidance',
+    screenDetail: 'Suggests lighter gel-cream swaps and timely usage reminders.',
+    badgeText: 'Continuous Care',
   },
 ];
 
-export interface FourRItem {
-  id: 'customer' | 'product' | 'time' | 'channel';
-  title: string;
-  summary: string;
-  detail: string;
-  minaExample: string;
-}
-
-export const FOUR_R_ITEMS: FourRItem[] = [
+export const SYSTEM_WEB_CONNECTIONS = [
   {
-    id: 'customer',
-    title: 'Right Customer',
-    summary: 'Understand customer preferences and skincare concerns.',
-    detail:
-      'Combines consented profile inputs, routine logs, and communication preferences so every interaction feels personally relevant.',
-    minaExample: 'Recognizes Mina prefers lightweight, fragrance-mild hydration care.',
+    from: 'Skin Intelligence',
+    to: 'Routine Intelligence',
+    flow: 'Skin concerns inform routine suggestions.',
   },
   {
-    id: 'product',
-    title: 'Right Product',
-    summary: 'Recommend relevant products based on customer needs and preferences.',
-    detail:
-      'Matches product formulations and routine gaps against what the customer already owns to avoid redundant or conflicting picks.',
-    minaExample: 'Suggests a gentle barrier moisturizer compatible with her current serum.',
+    from: 'Routine Intelligence',
+    to: 'Ingredient Intelligence',
+    flow: 'Routine information supports product usage guidance.',
   },
   {
-    id: 'time',
-    title: 'Right Time',
-    summary: 'Send routine reminders and replenishment notifications when appropriate.',
-    detail:
-      'Estimates routine consumption windows and seasonal shifts instead of sending generic promotional blasts.',
-    minaExample: 'Notifies Mina shortly before her Green Tea Serum is estimated to finish.',
+    from: 'Ingredient Intelligence',
+    to: 'Personalization Intelligence',
+    flow: 'Ingredient information supports compatibility checks.',
   },
   {
-    id: 'channel',
-    title: 'Right Channel',
-    summary: 'Connect with customers through their preferred communication channel.',
-    detail:
-      'Respects channel opt-ins across the Innisfree mobile app, website, email, and in-store customer service.',
-    minaExample: 'Delivers gentle app notifications for routine nudges and monthly email digests.',
+    from: 'Progress Intelligence',
+    to: 'Skin Intelligence',
+    flow: 'Progress records help customers review their skincare journey.',
+  },
+  {
+    from: 'Personalization Intelligence',
+    to: 'Routine Intelligence',
+    flow: 'Customer feedback helps refine future suggestions.',
   },
 ];
 
-export interface ArchitectureLayer {
-  id: string;
-  title: string;
-  subtitle: string;
-  items: string[];
-}
-
-export const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
-  {
-    id: 'touchpoints',
-    title: 'Customer Touchpoints',
-    subtitle: 'Where customers interact with Innisfree',
-    items: ['Mobile App', 'Website', 'Customer Service'],
-  },
-  {
-    id: 'data-input',
-    title: 'Data Input',
-    subtitle: 'Consented signals shared by the customer',
-    items: [
-      'Customer preferences',
-      'Routine records',
-      'Product interactions',
-      'Purchase history',
-      'Optional progress records',
-    ],
-  },
-  {
-    id: 'intelligence',
-    title: 'AI-SIPS Intelligence Layer',
-    subtitle: 'Proposed analytical & personalization capabilities',
-    items: [
-      'Personalization Engine',
-      'Ingredient Knowledge Base',
-      'Recommendation Engine',
-      'Progress Analysis',
-      'Replenishment Prediction',
-    ],
-  },
-  {
-    id: 'crm-cx',
-    title: 'CRM & Customer Experience',
-    subtitle: 'Coordinated, human-centered outcomes',
-    items: [
-      'Customer Profile',
-      'Personalized Recommendations',
-      'Notifications',
-      'Customer Engagement',
-    ],
-  },
-];
-
-export const BUSINESS_BENEFITS = [
-  {
-    number: '01',
-    title: 'Better Customer Experience',
-    description: 'More relevant and personalized skincare guidance.',
-    mechanism: 'Reduces guesswork by aligning product suggestions with the customer’s existing routine.',
-  },
-  {
-    number: '02',
-    title: 'Stronger Customer Retention',
-    description: 'Continuous engagement beyond individual purchases.',
-    mechanism: 'Transforms post-purchase usage into ongoing routine check-ins and support.',
-  },
-  {
-    number: '03',
-    title: 'Increased Repeat Purchases',
-    description: 'Timely, optional replenishment recommendations.',
-    mechanism: 'Helps customers restock core skincare staples right before running out.',
-  },
-  {
-    number: '04',
-    title: 'Smarter CRM',
-    description: 'Better understanding of customer preferences and interactions.',
-    mechanism: 'Unifies consented preferences across digital channels and beauty advisors.',
-  },
-];
-
-export const TRUST_PRINCIPLES = [
+export const RESPONSIBLE_AI_PRINCIPLES = [
   {
     id: 'consent',
-    title: 'Customer consent',
-    detail: 'Every profile field, photo upload, and reminder channel is strictly opt-in.',
+    title: 'Customer consent.',
+    description: 'Customers explicitly choose what skin preferences and check-ins to share.',
   },
   {
-    id: 'minimization',
-    title: 'Data minimization',
-    detail: 'Collects only skincare preferences needed to tailor guidance and routine support.',
+    id: 'photos',
+    title: 'Optional photo sharing.',
+    description: 'Progress photos are never required and remain strictly opt-in.',
   },
   {
-    id: 'security',
-    title: 'Secure data access',
-    detail: 'Role-based access controls protect customer profiles across connected channels.',
+    id: 'privacy',
+    title: 'Data privacy and security.',
+    description: 'Personal skincare profiles are protected with scoped, secure data handling.',
   },
   {
-    id: 'expert',
-    title: 'Expert-reviewed ingredient information',
-    detail: 'Compatibility guidance draws from validated, brand-reviewed formulation data.',
+    id: 'validated',
+    title: 'Validated product and ingredient information.',
+    description: 'Guidance references reviewed cosmetic formulation and usage instructions.',
   },
   {
-    id: 'human',
-    title: 'Human support and no medical diagnosis',
-    detail: 'Offers cosmetic guidance only, with clear pathways to human beauty advisors.',
+    id: 'support',
+    title: 'No medical diagnosis; human support when needed.',
+    description:
+      'Provides cosmetic routine assistance only, with clear handoff to skincare advisors.',
   },
 ];
