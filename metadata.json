@@ -1,0 +1,6 @@
+{
+  "name": "Innisfree AI-SIPS — AI Skin Intelligence & Personalization System",
+  "description": "Interactive conceptual prototype illustrating the proposed Innisfree AI Skin Intelligence & Personalization System (AI-SIPS): customer journey, core AI features, 4R CRM model, and responsible data architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
